@@ -1,0 +1,177 @@
+{
+  "info": {
+    "_postman_id": "shipment-api-collection",
+    "name": "Shipment Management API",
+    "description": "Collection for testing Shipment Management Spring Boot API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Add Shipment (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"shipmentId\": \"SHP001\",\n  \"name\": \"Electronics Package\",\n  \"date\": \"2024-03-15\",\n  \"status\": \"PENDING\",\n  \"quantity\": 5,\n  \"origin\": \"New York\",\n  \"destination\": \"Los Angeles\",\n  \"carrier\": \"FedEx\",\n  \"weight\": 25.5,\n  \"specialInstructions\": \"Handle with care\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/shipments",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "shipments"
+          ]
+        },
+        "description": "Create a new shipment with POST request"
+      }
+    },
+    {
+      "name": "Update Shipment (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"IN_TRANSIT\",\n  \"destination\": \"Chicago\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/shipments/SHP001",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "shipments",
+            "SHP001"
+          ]
+        },
+        "description": "Update an existing shipment with PUT request"
+      }
+    },
+    {
+      "name": "Get All Shipments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/shipments",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "shipments"
+          ]
+        },
+        "description": "Retrieve all shipments"
+      }
+    },
+    {
+      "name": "Get Shipment by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/shipments/SHP001",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "shipments",
+            "SHP001"
+          ]
+        },
+        "description": "Retrieve a specific shipment by ID"
+      }
+    },
+    {
+      "name": "Get Shipments by Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/shipments/status/PENDING",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "shipments",
+            "status",
+            "PENDING"
+          ]
+        },
+        "description": "Retrieve shipments by status"
+      }
+    },
+    {
+      "name": "Get Shipments by Destination",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/shipments/destination/Los Angeles",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "shipments",
+            "destination",
+            "Los Angeles"
+          ]
+        },
+        "description": "Retrieve shipments by destination"
+      }
+    },
+    {
+      "name": "Delete Shipment",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/shipments/SHP001",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "shipments",
+            "SHP001"
+          ]
+        },
+        "description": "Delete a shipment by ID"
+      }
+    }
+  ]
+}
